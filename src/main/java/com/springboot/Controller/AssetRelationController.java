@@ -36,7 +36,7 @@ public class AssetRelationController {
 
     public ResponseEntity<?> unRelate(@PathVariable Long relationId) {
         assetRelationService.unrelate(relationId);
-        return ResponseEntity.ok(Map.of("Message","Asset Relation Remove")).build();
+        return ResponseEntity.ok(Map.of("Message","Asset Relation Remove"));
 
     }
 }
