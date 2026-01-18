@@ -34,3 +34,34 @@ public class AssetRelation {
     @Column(name="created_at",nullable=false)
     private Instant createdAt=Instant.now();
 }
+
+/**
+ Asset Relation Table
+
+ CREATE TABLE asset_relation (
+     id BIGSERIAL PRIMARY KEY,
+
+     source_asset_id UUID NOT NULL,
+     derived_asset_id UUID NOT NULL,
+
+     tenant_id UUID NOT NULL,
+     created_by VARCHAR(100),
+     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+     CONSTRAINT uq_asset_relation UNIQUE
+     (source_asset_id, derived_asset_id, tenant_id),
+
+     -- FK for source asset
+     CONSTRAINT fk_source_asset
+     FOREIGN KEY (source_asset_id)
+     REFERENCES asset_metadata(asset_id)
+     ON DELETE CASCADE,
+
+     -- FK for derived asset
+     CONSTRAINT fk_derived_asset
+     FOREIGN KEY (derived_asset_id)
+     REFERENCES asset_metadata(asset_id)
+     ON DELETE CASCADE
+ );
+
+ */

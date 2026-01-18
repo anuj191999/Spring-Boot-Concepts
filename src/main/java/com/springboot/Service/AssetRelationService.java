@@ -3,6 +3,7 @@ package com.springboot.Service;
 import com.springboot.Dto.RelatedAssetRequest;
 import com.springboot.Entity.AssetRelation;
 import com.springboot.Repo.AssetRelationRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -56,7 +57,11 @@ public class AssetRelationService {
                 "sourceAssets",sourceAssets,
                 "derivedAssets",derivedAssets
         );
+
     }
 
-
+    @Transactional
+    public void cleanupRelations(UUID assetId) {
+        assetRelationRepository.deleteBySourceAssetIdOrDerivedAssetId(assetId, assetId);
+    }
 }
